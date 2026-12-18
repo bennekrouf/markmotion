@@ -1,0 +1,27 @@
+# Changelog
+
+What changed in each release of **MarkMotion**, the app that animates a logo from
+its SVG: the dot of an i falls under gravity, rolls through a slit or spins in the
+ring of the letter beside it, and comes out, rendered to MP4 and GIF.
+
+The public version of this page, with the download for each release, lives at
+<https://mayorana.ch/en/apps/markmotion/releases>. It is generated from this file
+by `scripts/changelog_to_json.py`, so this file is the only place a release note
+is written.
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- MarkMotion: import a logo's SVG, measure the dot and the ring letter, preview the
+  keyframes on one sheet, and render each version to MP4 and GIF, light and dark,
+  16:9 or square.
+- An MCP server, so Claude can import, measure, preview and render.
+- Every version in the media library PolishCast, TrackCut and PublishKit share.
+- ffmpeg downloaded on the first render and checked against its pinned checksum.
+- Free: 5 different versions rendered. MarkMotion Pro, with an api0 plan, renders
+  every version.
+- Installers for macOS (.dmg) and Windows (.exe and .msi).

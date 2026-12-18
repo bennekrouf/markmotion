@@ -1,0 +1,37 @@
+[package]
+name = "markmotion"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Animate an existing logo from its SVG, with physics"
+
+[dependencies]
+markmotion-core.workspace = true
+markmotion-render.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+dirs.workspace = true
+# What every mayorana desktop app shares: the MCP plumbing and the "Use it from Claude" window.
+desktop-kit = { path = "../../../desktop-kit", features = ["ui"] }
+dioxus = { version = "=0.7.10", features = ["desktop"] }
+tokio = { version = "1", features = ["rt", "time"] }
+# Shows the keyframe sheet in the window as a data URL.
+base64 = "0.22"
+# The "Import SVG…" dialog, as in the other apps.
+rfd = "0.15"
+# Shows a rendered file in the Finder or Explorer.
+open = "5"
+# Decodes the window icon.
+tiny-skia.workspace = true
+# desktop-kit's requests (the licence check with api0, the update check), through the same
+# HTTPS client as the ffmpeg download: certificates checked by the OS.
+ureq = { version = "3.4.2", features = ["platform-verifier"] }
+
+[target.'cfg(windows)'.build-dependencies]
+# Embeds assets/icon.ico in the .exe, as in the other apps.
+winresource = "0.1"
+
+[lints]
+workspace = true

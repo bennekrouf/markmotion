@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+exclude = ["vendor"]
+members = ["crates/core", "crates/render", "crates/cli", "crates/app"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license-file = "LICENSE"
+repository = "https://github.com/bennekrouf/markmotion"
+homepage = "https://mayorana.ch/en/apps/markmotion"
+
+[workspace.dependencies]
+markmotion-core = { path = "crates/core" }
+markmotion-render = { path = "crates/render" }
+anyhow = "1"
+serde_json = "1"
+tiny-skia = "0.12"
+serde = { version = "1", features = ["derive"] }
+dirs = "6"
+
+# Rendering is far too slow unoptimised; keep debug builds usable.
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace.lints.clippy]
+# The same lints as the other desktop apps: no unwrap or expect outside tests.
+unwrap_used = "deny"
+expect_used = "deny"
+undocumented_unsafe_blocks = "deny"
+
+# block 0.1.6 (via dioxus-desktop -> cocoa) is unmaintained and trips a future-incompat lint;
+# vendor/block is the same release with that one type fixed (copied from polishcast).
+[patch.crates-io]
+block = { path = "vendor/block" }

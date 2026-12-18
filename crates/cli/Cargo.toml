@@ -1,0 +1,19 @@
+[package]
+name = "markmotion-cli"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "markmotion-cli"
+path = "src/main.rs"
+
+[dependencies]
+markmotion-core.workspace = true
+markmotion-render.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

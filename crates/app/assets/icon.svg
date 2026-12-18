@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MarkMotion app icon.
+  Same family as PolishCast, TrackCut and the ais-* apps: squircle ground, white glowing
+  mark, one hue per app. MarkMotion's hue is blue, which no sibling uses.
+
+  The mark is the app in one picture: a dot falling into a ring through its slit, the
+  motion MarkMotion gives a logo. The gap in the ring is wider than the dot, the dot's
+  diameter is the ring's thickness (a slit cut to the dot, as the engine does), and two
+  fading copies above it show the fall. Few, thick shapes so it still reads at 16x16.
+  Designed at 1024.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#3D8BFF"/>
+      <stop offset="55%"  stop-color="#2456D6"/>
+      <stop offset="100%" stop-color="#12286B"/>
+    </linearGradient>
+    <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="824" y2="0">
+      <stop offset="0%"   stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCE8FF"/>
+    </linearGradient>
+    <!-- User-space region: a box around the ring's path alone would clip its thick stroke. -->
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Squircle background -->
+  <rect x="64" y="64" width="896" height="896" rx="224" ry="224" fill="url(#bg)"/>
+
+  <!-- The mark, moved so the whole of it sits in the middle of the squircle -->
+  <g transform="translate(-28 30)">
+
+  <!-- The ring, centred at (576, 576), r 220, with its slit open at the upper left (225°) -->
+  <path filter="url(#glow)" d="M490 373.5 A220 220 0 1 1 373.5 490"
+        fill="none" stroke="url(#mark)" stroke-width="96" stroke-linecap="butt"/>
+
+  <!-- The dot on its way in, and where it was a moment before -->
+  <g filter="url(#glow)" fill="#FFFFFF">
+    <circle cx="330" cy="330" r="48"/>
+    <circle cx="282" cy="218" r="34" opacity="0.55"/>
+    <circle cx="258" cy="134" r="22" opacity="0.3"/>
+  </g>
+  </g>
+</svg>
