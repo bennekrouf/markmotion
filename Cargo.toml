@@ -4,7 +4,7 @@ exclude = ["vendor"]
 members = ["crates/core", "crates/render", "crates/cli", "crates/app"]
 
 [workspace.package]
-version = "0.0.2"
+version = "0.0.3"
 edition = "2021"
 license-file = "LICENSE"
 repository = "https://github.com/bennekrouf/markmotion"
