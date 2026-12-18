@@ -521,8 +521,10 @@ jobs:
       # `latest/` stays on the previous complete release (see below).
       #
       # No mkdir over ssh: the deploy key is confined with rrsync and gets no
-      # shell. rsync creates the final path component, and <root>/markmotion
-      # already exists on the server.
+      # shell. rsync creates only the final path component, so <root>/markmotion
+      # is made first by syncing an empty folder into it: v0.0.2, the first
+      # release, failed with "mkdir .../markmotion/v0.0.2 failed: No such file
+      # or directory" because nothing had made it yet.
       #
       # Unset secrets = skip with a warning, so a fork or an unconfigured
       # checkout still gets a green pipeline and downloadable Actions artifacts.
@@ -572,6 +574,12 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
 
           SSH="ssh -i $HOME/.ssh/dist_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+
+          # The app's own folder, made if it is not there yet. Recursive only:
+          # no -p, -t or --delete, so an existing folder keeps its permissions
+          # and everything in it, and a new one gets the server's defaults.
+          EMPTY=$(mktemp -d)
+          rsync -r -e "$SSH" "$EMPTY/" "$SSH_USER@$SSH_HOST:$ROOT/"
 
           # Versioned copy first: if the latest/ sync then fails, the release
           # is still fetchable at its immutable URL.
