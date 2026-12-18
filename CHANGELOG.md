@@ -12,6 +12,14 @@ is written.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The first download of MarkMotion is now actually published: 0.0.2 was built
+  and signed but never reached the download page, because its release could
+  not create MarkMotion's folder on the download server.
+
 ## [0.0.2] - 2026-12-18
 
 ### Added
