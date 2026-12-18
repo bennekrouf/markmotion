@@ -2950,7 +2950,7 @@ dependencies = [
 
 [[package]]
 name = "markmotion"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2971,7 +2971,7 @@ dependencies = [
 
 [[package]]
 name = "markmotion-cli"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "anyhow",
  "markmotion-core",
@@ -2981,14 +2981,14 @@ dependencies = [
 
 [[package]]
 name = "markmotion-core"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "anyhow",
 ]
 
 [[package]]
 name = "markmotion-render"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "anyhow",
  "dirs",
