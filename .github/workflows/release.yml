@@ -575,11 +575,13 @@ jobs:
 
           SSH="ssh -i $HOME/.ssh/dist_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
 
-          # The app's own folder, made if it is not there yet. Recursive only:
-          # no -p, -t or --delete, so an existing folder keeps its permissions
-          # and everything in it, and a new one gets the server's defaults.
+          # The app's own folder, made if it is not there yet, and readable by
+          # the web server: mktemp -d is 700 and rsync carried that over, so
+          # v0.0.3 uploaded into a folder nginx answered 403 for. --perms with
+          # D755 sets it on a new folder and puts it right on an existing one;
+          # no --delete, so nothing in it is touched.
           EMPTY=$(mktemp -d)
-          rsync -r -e "$SSH" "$EMPTY/" "$SSH_USER@$SSH_HOST:$ROOT/"
+          rsync -r --perms --chmod=D755 -e "$SSH" "$EMPTY/" "$SSH_USER@$SSH_HOST:$ROOT/"
 
           # Versioned copy first: if the latest/ sync then fails, the release
           # is still fetchable at its immutable URL.
