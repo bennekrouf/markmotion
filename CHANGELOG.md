@@ -12,6 +12,13 @@ is written.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The download page can now open MarkMotion's files: 0.0.3 was uploaded, but
+  into a folder the web server was not allowed to read.
+
 ## [0.0.3] - 2026-12-18
 
 ### Fixed
