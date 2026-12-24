@@ -96,11 +96,13 @@ and TrackCut. Source: <https://github.com/bennekrouf/markmotion>.
 - **Free** for personal use, learning, research and hobby projects, and for
   charities, schools, universities and government institutions.
 - **Commercial use requires a licence**, including a solo consultant using it
-  on client work, and an employee using it at their job. Get in touch at
-  <https://mayorana.ch/en/contact>.
+  on client work, and an employee using it at their job. That licence is
+  [MarkMotion Pro](https://mayorana.ch/en/apps/markmotion), bought on
+  MarkMotion's page; it also lifts the free version's limit of 5 rendered
+  versions.
 
 This is deliberately not an OSI-approved open source licence: the source is
-public and readable, but companies using it for work need a commercial licence.
+public and readable, but companies using it for work buy MarkMotion Pro.
 
 The name, logo and icons are trademarks and are not covered by that licence:
 fork it and rebrand it. See [TRADEMARK.md](TRADEMARK.md).
